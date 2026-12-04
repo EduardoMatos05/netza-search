@@ -1,0 +1,6 @@
+# Finales de línea LF en todos los sistemas (evita problemas en Windows dentro de Docker)
+* text=auto eol=lf
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
