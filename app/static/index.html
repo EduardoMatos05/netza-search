@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netza-Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=5" />
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-top">
+        <h1 class="site-title">
+          <a href="/" id="brand-reset">Netza-Search</a>
+        </h1>
+        <button id="btn-open-tools" class="text-action" type="button">Herramientas</button>
+      </div>
+
+      <form id="search-form" class="search-form" autocomplete="off" role="search">
+        <div class="search-input-wrap">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Buscar"
+            aria-label="Buscar en el archivo"
+          />
+          <ul id="suggestions-list" class="suggestions-list hidden" role="listbox"></ul>
+        </div>
+        <button class="btn-search" type="submit">Buscar</button>
+      </form>
+
+      <div class="search-subrow">
+        <div class="syntax-wrap">
+          <button
+            id="btn-syntax"
+            class="text-action text-action-muted"
+            type="button"
+            aria-expanded="false"
+            aria-controls="syntax-popover"
+          >
+            Sintaxis de búsqueda
+          </button>
+          <div id="syntax-popover" class="syntax-popover hidden" role="dialog" aria-label="Sintaxis de búsqueda">
+            <dl class="syntax-list">
+              <dt><code>AND</code> · <code>OR</code> · <code>NOT</code></dt>
+              <dd>Operadores booleanos. Ej.: <code>algoritmo AND aprendizaje NOT robot</code></dd>
+              <dt><code>"..."</code></dt>
+              <dd>Frase exacta. Ej.: <code>"inteligencia artificial"</code></dd>
+              <dt>Sinónimos</dt>
+              <dd>Expansión automática en español. Ej.: <code>ordenador</code></dd>
+              <dt><code>*:*</code></dt>
+              <dd>Mostrar todo el catálogo</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div id="spellcheck-banner" class="spellcheck-banner hidden" aria-live="polite"></div>
+      <div id="active-filters" class="active-filters hidden"></div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" aria-label="Filtros y opciones">
+        <section class="sidebar-block">
+          <h2 class="section-label">Filtrar por</h2>
+          <div id="facets-container" class="facets-container">
+            <p class="muted">Sin filtros disponibles.</p>
+          </div>
+        </section>
+
+        <section class="sidebar-block year-block">
+          <h2 class="section-label">Año de publicación</h2>
+          <form id="year-range-form" class="year-range-form">
+            <div class="year-inputs">
+              <input id="anio-desde" type="number" min="1900" max="2100" placeholder="Desde" aria-label="Año desde" />
+              <input id="anio-hasta" type="number" min="1900" max="2100" placeholder="Hasta" aria-label="Año hasta" />
+            </div>
+            <p id="year-error" class="field-error hidden" role="alert"></p>
+            <button class="btn-secondary btn-compact" type="submit">Aplicar</button>
+          </form>
+          <details class="year-details">
+            <summary class="year-summary">Por año</summary>
+            <div id="year-facets-list" class="year-facets-list"></div>
+          </details>
+        </section>
+
+        <details class="sidebar-block weights-panel">
+          <summary class="section-label summary-toggle">Pesos de relevancia</summary>
+          <div class="weights-body">
+            <label class="slider-row">
+              <span class="slider-meta">
+                <span>Título</span>
+                <output id="val-titulo" class="mono">4.0</output>
+              </span>
+              <input id="peso-titulo" type="range" min="0.5" max="10" step="0.5" value="4" />
+            </label>
+            <label class="slider-row">
+              <span class="slider-meta">
+                <span>Resumen</span>
+                <output id="val-resumen" class="mono">2.0</output>
+              </span>
+              <input id="peso-resumen" type="range" min="0.5" max="10" step="0.5" value="2" />
+            </label>
+            <label class="slider-row">
+              <span class="slider-meta">
+                <span>Contenido</span>
+                <output id="val-contenido" class="mono">1.0</output>
+              </span>
+              <input id="peso-contenido" type="range" min="0.5" max="10" step="0.5" value="1" />
+            </label>
+          </div>
+        </details>
+      </aside>
+
+      <section class="results-area" aria-live="polite">
+        <div class="results-toolbar">
+          <div id="results-meta" class="results-meta"></div>
+          <label class="sort-control">
+            <span>Ordenar por</span>
+            <select id="sort-select" aria-label="Ordenar resultados">
+              <option value="relevancia">Relevancia</option>
+              <option value="recientes">Más recientes</option>
+              <option value="antiguos">Más antiguos</option>
+            </select>
+          </label>
+        </div>
+        <div id="results-list" class="results-list"></div>
+        <nav id="pagination" class="pagination hidden" aria-label="Paginación"></nav>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span id="solr-status">Conectando con Solr…</span>
+    </footer>
+  </div>
+
+  <!-- Modal: Herramientas de indexación y análisis -->
+  <div id="modal-tools" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="tools-title">
+    <div class="modal-dialog modal-wide">
+      <div class="modal-header">
+        <h2 id="tools-title" class="modal-title">Herramientas</h2>
+        <button type="button" class="btn-close" data-close="modal-tools" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body tools-stack">
+        <section class="tool-section">
+          <h3 class="section-label">Rastreo web (HTML)</h3>
+          <form id="crawler-form" class="tool-form">
+            <label>URL semilla
+              <input id="crawl-seed" type="url" value="https://es.wikipedia.org/wiki/Inteligencia_artificial" required />
+            </label>
+            <div class="field-pair">
+              <label>Máximo de páginas
+                <input id="crawl-max" type="number" min="1" max="100" value="20" />
+              </label>
+              <label>Profundidad
+                <input id="crawl-depth" type="number" min="0" max="3" value="1" />
+              </label>
+            </div>
+            <button class="btn-secondary" type="submit">Rastrear</button>
+          </form>
+          <div id="crawl-result" class="tool-output"></div>
+        </section>
+
+        <section class="tool-section">
+          <h3 class="section-label">Importar documento (PDF / DOCX)</h3>
+          <form id="upload-form" class="tool-form">
+            <input id="upload-file" type="file" accept=".pdf,.docx" required />
+            <button class="btn-secondary" type="submit">Importar</button>
+          </form>
+          <div id="upload-result" class="tool-output"></div>
+        </section>
+
+        <section class="tool-section">
+          <h3 class="section-label">Análisis de texto</h3>
+          <form id="analyze-form" class="inline-form">
+            <input id="analyze-input" type="text" value="Los ordenadores rápidos analizan información" required />
+            <button class="btn-secondary" type="submit">Analizar</button>
+          </form>
+          <div id="analyze-result" class="tool-output"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=9"></script>
+</body>
+</html>

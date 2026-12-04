@@ -1,0 +1,60 @@
+# Diccionario de sinónimos en español (normalizado sin acentos)
+# Enfocado en Ciencia, Tecnología, Inteligencia Artificial y vocabulario del corpus
+
+inteligencia artificial, ia
+aprendizaje automatico, aprendizaje de maquina, machine learning
+aprendizaje profundo, deep learning
+red neuronal, redes neuronales
+computadora, ordenador, computador, pc
+computacion, informatica, computo
+algoritmo, procedimiento, metodo
+programa, software, aplicacion, sistema
+codigo, programacion, codigo fuente
+datos, informacion, registros
+base de datos, repositorio, almacenamiento
+robot, automata, androide, maquina
+robotica, automatizacion
+internet, red, web
+busqueda, consulta, rastreo, recuperacion
+buscador, motor de busqueda
+navegador, explorador
+telefono, movil, celular, smartphone
+cientifico, investigador, especialista
+ciencia, investigacion, conocimiento
+tecnologia, innovacion, avance tecnologico
+experimento, prueba, ensayo
+teoria, hipotesis, modelo
+energia, electricidad, potencia
+vehiculo, automovil, coche, carro
+salud, medicina, biomedicina
+diagnostico, deteccion, analisis
+lenguaje natural, nlp, procesamiento de lenguaje
+vision por computadora, vision artificial
+seguridad, ciberseguridad, proteccion
+nube, cloud, computacion en la nube
+servidor, host, nodo
+procesador, cpu, microprocesador, chip
+memoria, almacenamiento, ram
+imagen, fotografia, grafico
+video, grabacion, multimedia
+documento, archivo, fichero, texto
+articulo, publicacion, trabajo
+universidad, academia, institucion
+estudiante, alumno, aprendiz
+profesor, docente, maestro
+empresa, compania, organizacion, industria
+usuario, cliente, persona
+error, fallo, defecto, bug
+rapido, veloz, agil, eficiente
+grande, amplio, extenso, masivo
+pequeno, reducido, compacto, diminuto
+nuevo, moderno, reciente, actual
+antiguo, viejo, historico, clasico
+crear, generar, producir, construir, desarrollar
+analizar, estudiar, examinar, evaluar
+mejorar, optimizar, perfeccionar
+predecir, pronosticar, estimar, anticipar
+clasificar, categorizar, agrupar, ordenar
+reconocer, identificar, detectar
+simular, emular, modelar
+calcular, computar, procesar

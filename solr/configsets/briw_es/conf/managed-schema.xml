@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<schema name="briw-es" version="1.6">
+
+  <!-- Campos obligatorios del sistema Solr -->
+  <field name="id" type="string" indexed="true" stored="true" required="true" multiValued="false" />
+  <field name="_version_" type="plong" indexed="false" stored="false" docValues="true" />
+  <field name="_root_" type="string" indexed="true" stored="false" docValues="false" />
+
+  <!-- Campos principales de contenido (preprocesamiento en español y sinonimia) -->
+  <field name="titulo" type="text_es" indexed="true" stored="true" termVectors="true" termPositions="true" termOffsets="true" />
+  <field name="resumen" type="text_es" indexed="true" stored="true" termVectors="true" termPositions="true" termOffsets="true" />
+  <field name="contenido" type="text_es" indexed="true" stored="true" termVectors="true" termPositions="true" termOffsets="true" />
+
+  <!-- Metadatos y campos para búsqueda facetada (sin tokenizar, con docValues) -->
+  <field name="url" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="dominio" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="categoria" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="categorias" type="strings" indexed="true" stored="true" docValues="true" />
+  <field name="tipo_documento" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="idioma" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="anio" type="pint" indexed="true" stored="true" docValues="true" />
+  <field name="profundidad" type="pint" indexed="true" stored="true" docValues="true" />
+  <field name="fecha_indexado" type="pdate" indexed="true" stored="true" docValues="true" />
+
+  <!-- Campos auxiliares para corrección ortográfica y autocompletado -->
+  <field name="spellcheck_text" type="text_spell" indexed="true" stored="false" multiValued="true" />
+  <field name="suggest_text" type="text_suggest" indexed="true" stored="true" multiValued="false" />
+
+  <copyField source="titulo" dest="spellcheck_text" />
+  <copyField source="resumen" dest="spellcheck_text" />
+  <copyField source="contenido" dest="spellcheck_text" />
+  <copyField source="titulo" dest="suggest_text" />
+
+  <uniqueKey>id</uniqueKey>
+
+  <!-- Tipos básicos -->
+  <fieldType name="string" class="solr.StrField" sortMissingLast="true" docValues="true" />
+  <fieldType name="strings" class="solr.StrField" sortMissingLast="true" multiValued="true" docValues="true" />
+  <fieldType name="boolean" class="solr.BoolField" sortMissingLast="true" />
+  <fieldType name="pint" class="solr.IntPointField" docValues="true" />
+  <fieldType name="plong" class="solr.LongPointField" docValues="true" />
+  <fieldType name="pfloat" class="solr.FloatPointField" docValues="true" />
+  <fieldType name="pdouble" class="solr.DoublePointField" docValues="true" />
+  <fieldType name="pdate" class="solr.DatePointField" docValues="true" />
+
+  <!-- Tipo de texto en español: tokenización, minúsculas, acentos, stopwords, sinónimos y stemming -->
+  <fieldType name="text_es" class="solr.TextField" positionIncrementGap="100">
+    <analyzer type="index">
+      <tokenizer name="standard" />
+      <filter name="lowercase" />
+      <filter name="asciiFolding" preserveOriginal="false" />
+      <filter name="stop" ignoreCase="true" words="stopwords_es.txt" />
+      <filter name="spanishLightStem" />
+    </analyzer>
+    <analyzer type="query">
+      <tokenizer name="standard" />
+      <filter name="lowercase" />
+      <filter name="asciiFolding" preserveOriginal="false" />
+      <filter name="synonymGraph" synonyms="synonyms_es.txt" ignoreCase="true" expand="true" />
+      <filter name="stop" ignoreCase="true" words="stopwords_es.txt" />
+      <filter name="spanishLightStem" />
+    </analyzer>
+  </fieldType>
+
+  <!-- Tipo para SpellCheck: conserva palabras reales en español sin stemming -->
+  <fieldType name="text_spell" class="solr.TextField" positionIncrementGap="100">
+    <analyzer>
+      <tokenizer name="standard" />
+      <filter name="lowercase" />
+      <filter name="asciiFolding" preserveOriginal="false" />
+    </analyzer>
+  </fieldType>
+
+  <!-- Tipo para SuggestComponent (autocompletado) -->
+  <fieldType name="text_suggest" class="solr.TextField" positionIncrementGap="100">
+    <analyzer>
+      <tokenizer name="standard" />
+      <filter name="lowercase" />
+      <filter name="asciiFolding" preserveOriginal="false" />
+    </analyzer>
+  </fieldType>
+
+</schema>

@@ -1,0 +1,28 @@
+services:
+  solr:
+    image: solr:9.7
+    container_name: netza-solr
+    ports:
+      - "8983:8983"
+    volumes:
+      - ./solr/configsets/briw_es:/opt/solr/server/solr/configsets/briw_es:ro
+      - solr_data:/var/solr
+    command: ["solr-precreate", "briw", "/opt/solr/server/solr/configsets/briw_es"]
+    restart: unless-stopped
+
+  app:
+    build: .
+    container_name: netza-app
+    ports:
+      - "8000:8000"
+    environment:
+      SOLR_URL: http://solr:8983/solr/briw
+    volumes:
+      - uploads:/netza/data/uploads
+    depends_on:
+      - solr
+    restart: unless-stopped
+
+volumes:
+  solr_data:
+  uploads:
