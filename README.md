@@ -77,7 +77,9 @@ Requiere **Python 3.10+** y **Java 11+**.
 - **Inspector de análisis:** muestra cada filtro que aplica Solr al texto.
 - **Servicio REST (JSON) y XML:** `/api/buscar`, `/api/sugerencias`, `/api/analizar`, `/api/crawler`, `/api/importar`; XML directo de Solr con `wt=xml`.
 
-Consulta el [glosario](docs/Glosario_Netza-Search.pdf) para la explicación de cada término.
+Documentación en PDF:
+- [Guía de ensayo](docs/Guia_de_ensayo_Netza-Search.pdf): cómo mostrar paso a paso cada punto de la lista de cotejo.
+- [Glosario](docs/Glosario_Netza-Search.pdf): qué es cada término y tecnología.
 
 ## Estructura
 
@@ -87,7 +89,7 @@ crawler/        Crawler HTML e importador de PDF/DOCX
 scripts/        cargar_datos.py: carga inicial del índice
 solr/           Configuración del core (esquema, sinónimos, stopwords)
 data/           Corpus rastreado y documentos de ejemplo
-docs/           Glosario en PDF
+docs/           Guía de ensayo y glosario en PDF
 ```
 
 ## Integrantes
